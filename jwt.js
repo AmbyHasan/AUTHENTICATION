@@ -84,12 +84,7 @@ if(decodedData.username){
 //AN ENDPOINT WHICH RETURNS MY MY DATA ONLY IF I HAVE ALREADY SIGNED UP
 
 app.get('/me' , auth , (req ,res)=>{
-     const token=req.headers.token; //jwt token
-
-     const decodedInfo=jwt.verify(token ,JWT_SECRET); //conversion of jwt to username
-
-     const username=decodedInfo.username;
-
+   
 
       // check if user  with that token exists or not
     let foundUser = null;
