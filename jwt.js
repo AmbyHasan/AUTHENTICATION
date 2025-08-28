@@ -39,7 +39,7 @@ app.post('/signin', (req, res) => {
     // check if user exists
     let foundUser = null;
     for (let i = 0; i < users.length; i++) {
-        if (users[i].username == username && users[i].password == password) {
+        if (users[i].username === username && users[i].password === password) {
             foundUser = users[i];
             break; // stop loop once user is found
         }
@@ -67,8 +67,8 @@ app.post('/signin', (req, res) => {
 //AUTH MIDDLEWARE
 function auth(req  ,res ,next){
 //checking whether the user exists or not
-const token=req.heders.token;
-const dedcodedInfo = jwt.verify( token , JWT_SECRET);
+const token=req.headers.token;
+const decodedData = jwt.verify( token , JWT_SECRET);
 if(decodedData.username){
     req.username=decodedData.username;
     next()
@@ -84,12 +84,12 @@ if(decodedData.username){
 //AN ENDPOINT WHICH RETURNS MY MY DATA ONLY IF I HAVE ALREADY SIGNED UP
 
 app.get('/me' , auth , (req ,res)=>{
-   
+
 
       // check if user  with that token exists or not
     let foundUser = null;
     for (let i = 0; i < users.length; i++) {
-        if (users[i].username == username) {
+        if (users[i].username === req.username) {
             foundUser = users[i];
            
         }
@@ -100,11 +100,11 @@ app.get('/me' , auth , (req ,res)=>{
         res.json({
            username:foundUser.username,
            password: foundUser.password
-        });
+        })
     } else {
         res.status(401).send({
             message: "Invalid Authetication"
-        });
+        })
     }
 
     
